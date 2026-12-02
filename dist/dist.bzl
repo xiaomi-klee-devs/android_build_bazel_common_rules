@@ -3,6 +3,7 @@ the standard Bazel output user root.
 """
 
 load("@bazel_skylib//rules:copy_file.bzl", "copy_file")
+load("@rules_python//python:py_binary.bzl", "py_binary")
 load("//build/bazel_common_rules/exec/impl:embedded_exec.bzl", "embedded_exec")
 
 def _label_list_to_manifest(lst):
@@ -213,7 +214,7 @@ def copy_to_dist_dir(
     # The dist py_binary tool must be colocated in the same package as the
     # dist_manifest so that the runfiles directory is the same, and that the
     # dist_manifest is in the data runfiles of the dist tool.
-    native.py_binary(
+    py_binary(
         name = name + "_internal",
         main = name + "_dist.py",
         srcs = [name + "_dist.py"],
